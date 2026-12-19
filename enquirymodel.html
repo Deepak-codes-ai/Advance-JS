@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .modalDiv {
+      position: fixed;
+      height: 350px;
+      width: 350px;
+      left: 50%;
+      top: -1000%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0px 0px 10px 2px #ccc;
+    }
+
+    .modalDiv h1 {
+      text-align: center;
+      padding: 10px 0px;
+      border-bottom: 1px solid #cccc;
+      position: relative;
+    }
+
+    .modalDiv h1 span {
+      position: absolute;
+      right: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <button>Show Model</button>
+  <div class="modalDiv">
+    <h1>Enquire Now <span>&times</span></h1>
+
+    <form action="">
+
+    </form>
+  </div>
+</body>
+<script>
+  let btn = document.querySelector("button")
+  let modalDivElem = document.querySelector(".modalDiv")
+  let closebtn = document.querySelector(".modalDiv span")
+  btn.addEventListener('click', () => {
+    modalDivElem.style.top = "50%"
+  })
+
+  closebtn.addEventListener('click', () => {
+    modalDivElem.style.top = "-1000px"
+  })
+</script>
+
+</html>

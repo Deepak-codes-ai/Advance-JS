@@ -31,3 +31,11 @@ let toaster = CreateToaster({
 });
 
 toaster("This is my dummy notification!");
+
+
+
+
+
+
+
+
