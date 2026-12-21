@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  * {
+    margin: 0px;
+    padding: 0px;
+  }
+
+  .productDetails {
+    width: 100%;
+    padding: 50px 0px;
+  }
+
+  .main {
+    width: 1320px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .productDetails h1 {
+    text-align: center;
+    font-size: 30px;
+    padding: 20px 0px;
+  }
+
+  .productItems img {
+    width: 100%;
+    height: 250px;
+  }
+
+  .modalelem {
+    position: fixed;
+    width: 100%;
+    height: 100px;
+    display: none;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .whitemodal {
+    width: 800px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    height: 500px;
+    background: white;
+    transform: translate(-50%, -50%);
+  }
+
+  .whitemodal img {
+    width: 100%;
+  }
+
+  .whitemodal span {
+    position: absolute;
+    right: 5px;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .showModal {
+    display: block;
+  }
+</style>
+
+<body>
+  <div class="modalelem">
+    <div class="whitemodal">
+      <span>&times</span>
+      <img src="" alt="">
+    </div>
+  </div>
+
+  <section class="productDetails">
+    <h1>Products</h1>
+    <div class="main">
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+      <div class="productItems">
+        <img
+          src="https://img.freepik.com/premium-photo/variety-products-including-one-which-is-called-natural_763111-292377.jpg"
+          alt="">
+      </div>
+    </div>
+  </section>
+</body>
+<script>
+  let mainelem = document.querySelector(".main")
+  let modalelem = document.querySelector(".modalelem")
+  let modaleimg = document.querySelector(".whitemodal img")
+  let closebtn = document.querySelector(".whitemodal span")
+  mainelem.addEventListener('click', (e) => {
+    if (e.target.tagName == "IMG") {
+      let clickableBar = e.target.src;
+      modalelem.classList.add('showModal')
+      modaleimg.src = clickableBar
+    }
+  })
+
+  closebtn.addEventListener('click', () => {
+    modalelem.classList.remove('showModal')
+    modaleimg.src = ''
+  })
+</script>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=div, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="main">
+    <h1>Hey Deepak</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus numquam iure consectetur nobis esse
+      voluptates, maxime, tempora commodi dignissimos eligendi rerum, perferendis debitis quaerat consequuntur quisquam
+      velit aspernatur perspiciatis ratione?</p>
+    <button>Click</button>
+  </div>
+</body>
+<script>
+  let mainElem = document.querySelector(".main");
+
+  Array.from(mainElem.children).forEach((items) => {
+    console.log(items);
+
+  })
+
+  for (let v of mainElem.children) {
+    console.log(v);
+
+  }
+</script>
+
+</html>

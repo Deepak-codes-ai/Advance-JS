@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  * {
+    margin: 0px;
+    padding: 0px;
+  }
+
+  .box {
+    width: 200px;
+    box-shadow: 0px 0px 10px 2px #ccc;
+  }
+
+  .box img {
+    width: 100%;
+  }
+</style>
+
+<body>
+
+  <div class="box">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.hXWwNOQw15ZVWKlMs-xv0wAAAA?r=0&pid=Api&h=220&P=0" alt="">
+    <button>Add to cart</button>
+  </div>
+</body>
+<script>
+  let productCrd = document.querySelector(".box")
+  let btn = document.querySelector("button")
+  productCrd.addEventListener('click', () => {
+    alert("Product Detail")
+  })
+
+  btn.addEventListener('click', (e) => {
+    alert("Added to cart")
+    e.stopPropagation()
+  })
+</script>
+
+</html>
