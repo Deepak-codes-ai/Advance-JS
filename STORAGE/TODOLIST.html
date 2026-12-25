@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: antiquewhite;
+    color: #333;
+    text-align: center;
+  }
+
+  h1 {
+    color: #4caf50;
+    margin-top: 20px;
+  }
+
+  .mainTodoList {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  input {
+    width: 70%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #4caf50;
+  }
+
+  button:hover {
+    background-color: #4caf49;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  li {
+    background-color: #f9f9f9;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  li button {
+    background-color: red;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* li span {
+    text-decoration: line-through;
+  } */
+</style>
+
+<body>
+  <h1>My Todo List</h1>
+
+  <div class="mainTodoList">
+    <div>
+      <input type="text" id="todoinput" placeholder="Add your task...">
+      <button id="AddBtn">Add Task</button>
+    </div>
+
+    <ul id="todolist">
+      <li></li>
+    </ul>
+  </div>
+</body>
+<script>
+  let addbtn = document.querySelector("#AddBtn")
+  let TodoInput = document.querySelector("#todoinput")
+  let TodoList = localStorage.getItem("TODO") ? JSON.parse(localStorage.getItem("TODO")) : [];
+
+  let todoListUL = document.querySelector("#todolist")
+
+  addbtn.addEventListener("click", () => {
+    let obj = {
+      title: TodoInput.value,
+      isStatus: true
+    }
+    TodoList.push(obj)
+    localStorage.setItem("TODO", JSON.stringify(TodoList))
+    showAllTodo()
+    
+  })
+
+  let showAllTodo = () => {
+    let TodoList = localStorage.getItem("TODO") ? JSON.parse(localStorage.getItem("TODO")) : [];
+    let list = ''
+    TodoList.forEach((item, indx) => {
+      list += `<li><span>${indx + 1} ${item.title} </span> <button>&times;</button></li>`
+    });
+    todoListUL.innerHTML = list
+
+    
+  }
+  showAllTodo()
+</script>
+
+</html>

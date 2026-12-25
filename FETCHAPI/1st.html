@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Commerce</title>
+</head>
+<style>
+  * {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: #333;
+    text-align: left;
+  }
+
+  h1 {
+    font-weight: bold;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+
+  }
+
+  .productSec {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    margin: 20px 0;
+  }
+
+  .productRow {
+    display: grid;
+    grid-template-columns: 20% auto;
+    gap: 20px;
+  }
+
+  .productRow aside {
+    box-shadow: 0px 0px 10px 2px #ccc;
+    padding: 15px;
+  }
+
+  .productRow aside ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  .productRow aside ul li {
+    padding: 10px;
+    cursor: pointer;
+    color: #007bff;
+  }
+
+  .productlist {
+    box-shadow: 0px 0px 10px 2px #ccc;
+    padding: 20px;
+  }
+
+  .productlist .cardRow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .items {
+    box-shadow: 0px 0px 10px 2px #ccc;
+    margin-top: 10px;
+  }
+
+  .items img {
+    width: 100%;
+    display: block;
+  }
+
+  .items h3 {
+    font-size: 20px;
+    padding: 10px 0px;
+    text-align: center;
+    background-color: yellow;
+  }
+
+  .priceCart {
+    display: flex;
+    padding: 10px;
+    justify-content: space-between;
+  }
+
+  .priceCart button {
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+
+<body>
+  <section class="productSec">
+    <h1>Our Products</h1>
+
+    <div class="productRow">
+      <aside>
+        <h2>Category</h2>
+        <ul>
+          <li>Category 1</li>
+          <li>Category 2</li>
+          <li>Category 3</li>
+        </ul>
+      </aside>
+      <div class="productlist">
+        <h2>Products</h2>
+
+        <div class="cardRow">
+
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+<script src="1st.js"></script>
+
+</html>

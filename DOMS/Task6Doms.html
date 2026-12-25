@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Accordion</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 50px 0;
+    }
+
+    .FaqMid {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 15px;
+    }
+
+    .faqItems {
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .faqItems h2 {
+      background-color: aqua;
+      padding: 15px;
+      position: relative;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .faqItems h2:hover {
+      background-color: #00dddd;
+    }
+
+    .faqItems span {
+      position: absolute;
+      right: 15px;
+      font-size: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .ans {
+      padding: 15px;
+      display: none;
+      line-height: 1.6;
+      background-color: white;
+    }
+
+    .ShowAns {
+      display: block;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>FAQs About The Company</h1>
+
+  <div class="FaqMid">
+
+    <div class="faqItems">
+      <h2>
+        1. How do I book with GI Express Taxi?
+        <span>+</span>
+      </h2>
+
+      <div class="ans">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Mollitia fugiat aut perferendis, adipisci similique
+        excepturi quas? Quo minima voluptates id?
+      </div>
+    </div>
+
+    <div class="faqItems">
+      <h2>
+        2. How do I book with GI Express Taxi?
+        <span>+</span>
+      </h2>
+
+      <div class="ans">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Mollitia fugiat aut perferendis, adipisci similique
+        excepturi quas? Quo minima voluptates id?
+      </div>
+    </div>
+
+    <div class="faqItems">
+      <h2>
+        3. How do I book with GI Express Taxi?
+        <span>+</span>
+      </h2>
+
+      <div class="ans">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Mollitia fugiat aut perferendis, adipisci similique
+        excepturi quas? Quo minima voluptates id?
+      </div>
+    </div>
+
+    <div class="faqItems">
+      <h2>
+        4. How do I book with GI Express Taxi?
+        <span>+</span>
+      </h2>
+
+      <div class="ans">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Mollitia fugiat aut perferendis, adipisci similique
+        excepturi quas? Quo minima voluptates id?
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+
+    let allQuestion = document.querySelectorAll(".faqItems h2");
+
+    allQuestion.forEach((items) => {
+
+      items.addEventListener("click", () => {
+
+        let answer = items.nextElementSibling;
+        let icon = items.lastElementChild;
+
+        // Close all FAQs first
+        allQuestion.forEach((q) => {
+
+          q.nextElementSibling.classList.remove("ShowAns");
+          q.lastElementChild.innerHTML = "+";
+
+        });
+
+        // Open clicked FAQ
+        if (!answer.classList.contains("ShowAns")) {
+
+          answer.classList.add("ShowAns");
+          icon.innerHTML = "-";
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
